@@ -1,0 +1,4 @@
+require('dotenv').config(); const express=require('express'),path=require('path'),helmet=require('helmet'),cors=require('cors'); const leadRoutes=require('./routes/leadRoutes'),adminRoutes=require('./routes/adminRoutes'),error=require('./middlewares/errorMiddleware');
+const app=express(); app.set('trust proxy',1); app.use(helmet({contentSecurityPolicy:false})); app.use(cors({origin:process.env.CORS_ORIGIN?process.env.CORS_ORIGIN.split(','):true})); app.use(express.json({limit:'200kb'}));
+app.use(express.static(path.join(__dirname,'../frontend'))); app.get('/admin',(req,res)=>res.sendFile(path.join(__dirname,'../frontend/admin.html'))); app.use('/api',leadRoutes); app.use('/api/admin',adminRoutes); app.get('/health',(req,res)=>res.json({ok:true})); app.use(error);
+app.listen(process.env.PORT||3000,()=>console.log(`Quiz rodando na porta ${process.env.PORT||3000}`));
