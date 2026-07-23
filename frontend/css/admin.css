@@ -1,0 +1,77 @@
+body {
+  margin: 0;
+  background: #f5f7fa;
+  color: #172033;
+  font-family: Inter, Arial, sans-serif;
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px;
+}
+.panel,
+#dash {
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 15px 45px #0001;
+}
+input,
+select,
+button {
+  min-height: 42px;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  padding: 0 12px;
+}
+button {
+  background: #22c55e;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+header,
+.cards,
+.filters,
+.pages {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.cards b {
+  background: #f0fdf4;
+  padding: 14px;
+  border-radius: 14px;
+}
+.filters {
+  margin: 18px 0;
+}
+.table {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+th,
+td {
+  border-bottom: 1px solid #e4e7ec;
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+a {
+  color: #16a34a;
+}
+dialog {
+  border: 0;
+  border-radius: 16px;
+  max-width: min(760px, 94vw);
+}
+pre {
+  white-space: pre-wrap;
+}
