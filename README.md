@@ -20,7 +20,7 @@ Abra `/`. O quiz usa um único container em `frontend/index.html` e renderizador
 
 ## Etapa 4 — Painel administrativo
 
-Abra `/admin`. Recursos: login JWT, cards de estatísticas, filtros, pesquisa, paginação, modal de respostas, WhatsApp e CSV.
+Abra `/admin`. Recursos: login JWT, cards de estatísticas, filtros, pesquisa, paginação, botão para marcar lead como contatado, abertura do WhatsApp, remoção de leads e exportação CSV.
 
 ## Etapa 5 — Testes e publicação
 
@@ -30,6 +30,7 @@ Abra `/admin`. Recursos: login JWT, cards de estatísticas, filtros, pesquisa, p
 npm install
 cp .env.example .env
 mysql -u root -p < database/schema.sql
+# se a tabela já existia antes do botão de contato, rode também o ALTER comentado no final do schema.sql
 npm run admin:hash -- MinhaSenhaForte
 # cole o hash em ADMIN_PASSWORD_HASH no .env
 npm run dev
@@ -67,7 +68,7 @@ Use este projeto Node.js como versão principal em uma VPS/Cloud ou migre a API 
 - [ ] localStorage recupera progresso.
 - [ ] Lead salva no MySQL.
 - [ ] Resultado muda conforme respostas.
-- [ ] Admin lista, filtra e exporta.
+- [ ] Admin lista, filtra, marca contato, remove leads e exporta CSV.
 
 ## Checklist de segurança
 

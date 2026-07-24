@@ -10,6 +10,14 @@ CREATE TABLE IF NOT EXISTS leads_quiz (
   principal_obstaculo VARCHAR(80), tempo_disponivel VARCHAR(40), intencao_inicio VARCHAR(60),
   nivel_diagnostico VARCHAR(80) NOT NULL, resultado JSON NOT NULL, respostas_json JSON NOT NULL,
   origem VARCHAR(255), utm_source VARCHAR(120), utm_medium VARCHAR(120), utm_campaign VARCHAR(120), utm_content VARCHAR(120), utm_term VARCHAR(120),
+  contatado TINYINT(1) NOT NULL DEFAULT 0,
+  data_contato TIMESTAMP NULL,
   ip VARCHAR(45), user_agent VARCHAR(255), data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_data (data_criacao), INDEX idx_diag (nivel_diagnostico), INDEX idx_tel (telefone), INDEX idx_email (email)
+  INDEX idx_data (data_criacao), INDEX idx_diag (nivel_diagnostico), INDEX idx_tel (telefone), INDEX idx_email (email), INDEX idx_contatado (contatado)
 );
+
+-- Execute este bloco somente se você já criou a tabela antes desta atualização.
+-- ALTER TABLE leads_quiz
+--   ADD COLUMN contatado TINYINT(1) NOT NULL DEFAULT 0 AFTER utm_term,
+--   ADD COLUMN data_contato TIMESTAMP NULL AFTER contatado,
+--   ADD INDEX idx_contatado (contatado);

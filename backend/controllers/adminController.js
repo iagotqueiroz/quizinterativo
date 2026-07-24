@@ -26,8 +26,8 @@ function buildFilters(query) {
   const params = {};
 
   if (query.search) {
-    where.push('(nome LIKE :search OR telefone LIKE :searchDigits OR email LIKE :search)');
-    params.search = `%${cleanText(query.search)}%`;
+    where.push('(LOWER(nome) LIKE :search OR telefone LIKE :searchDigits OR telefone LIKE :search OR LOWER(email) LIKE :search)');
+    params.search = `%${cleanText(query.search).toLowerCase()}%`;
     params.searchDigits = `%${onlyDigits(query.search)}%`;
   }
 
@@ -71,7 +71,7 @@ exports.list = async (req, res, next) => {
     // LIMIT/OFFSET são números sanitizados acima e interpolados para evitar falhas
     // de drivers/versões do MySQL com placeholders nessas cláusulas.
     const [rows] = await pool.execute(
-      `SELECT id, nome, telefone, email, data_criacao, nivel_diagnostico, objetivo, principal_obstaculo, intencao_inicio, origem, utm_source, utm_medium, utm_campaign
+      `SELECT id, nome, telefone, email, data_criacao, nivel_diagnostico, objetivo, principal_obstaculo, intencao_inicio, contatado, data_contato, origem, utm_source, utm_medium, utm_campaign
        FROM leads_quiz${whereClause}
        ORDER BY data_criacao DESC
        LIMIT ${limit} OFFSET ${offset}`,
@@ -106,6 +106,38 @@ exports.get = async (req, res, next) => {
     }
 
     return res.json(rows[0]);
+  } catch (error) {
+    return next(error);
+  }
+};
+
+exports.toggleContacted = async (req, res, next) => {
+  try {
+    const contatado = Boolean(req.body.contatado);
+    const [result] = await pool.execute(
+      'UPDATE leads_quiz SET contatado = ?, data_contato = CASE WHEN ? = 1 THEN NOW() ELSE NULL END WHERE id = ?',
+      [contatado ? 1 : 0, contatado ? 1 : 0, req.params.id],
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Lead não encontrado.' });
+    }
+
+    return res.json({ success: true, contatado });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+exports.removeLead = async (req, res, next) => {
+  try {
+    const [result] = await pool.execute('DELETE FROM leads_quiz WHERE id = ?', [req.params.id]);
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Lead não encontrado.' });
+    }
+
+    return res.json({ success: true });
   } catch (error) {
     return next(error);
   }
