@@ -1,0 +1,1 @@
+export async function createLead(payload){const r=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); const j=await r.json(); if(!r.ok)throw j; return j}

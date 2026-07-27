@@ -1,0 +1,1 @@
+const KEY='quizFitnessState'; export const saveState=s=>localStorage.setItem(KEY,JSON.stringify(s)); export const loadState=()=>JSON.parse(localStorage.getItem(KEY)||'null'); export const clearState=()=>localStorage.removeItem(KEY);

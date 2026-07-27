@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Quiz Fitness</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main>
+    <section id="login" class="panel">
+      <h1>Entrar no painel</h1>
+      <form>
+        <input name="usuario" placeholder="Usuário" required>
+        <input name="senha" type="password" placeholder="Senha" required>
+        <button>Entrar</button>
+        <p id="loginMsg"></p>
+      </form>
+    </section>
+
+    <section id="dash" hidden>
+      <header>
+        <h1>Leads do Quiz</h1>
+        <button id="logout">Sair</button>
+      </header>
+
+      <div class="cards">
+        <b>Total: <span id="sTotal">0</span></b>
+        <b>Hoje: <span id="sHoje">0</span></b>
+        <b>Últimos 7 dias: <span id="s7">0</span></b>
+        <b>Conclusão: leads enviados</b>
+      </div>
+
+      <form id="filters" class="filters">
+        <input name="search" placeholder="Buscar nome, WhatsApp ou e-mail">
+        <input name="data_inicio" type="date">
+        <input name="data_fim" type="date">
+        <select name="diagnostico">
+          <option value="">Todos diagnósticos</option>
+          <option>Começando do zero</option>
+          <option>Precisa recuperar a constância</option>
+          <option>Pronto para avançar</option>
+        </select>
+        <select name="intencao">
+          <option value="">Todas intenções</option>
+          <option value="sim_agora">Sim, quero começar agora</option>
+          <option value="sim_entender_melhor">Sim, preciso entender melhor</option>
+          <option value="talvez">Talvez</option>
+        </select>
+        <button>Filtrar</button>
+        <button type="button" id="csv">Exportar CSV</button>
+      </form>
+
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Nome</th>
+              <th>WhatsApp</th>
+              <th>Email</th>
+              <th>Diagnóstico</th>
+              <th>Objetivo</th>
+              <th>Obstáculo</th>
+              <th>Intenção</th>
+              <th>Contato</th>
+              <th>WhatsApp</th>
+              <th>Remover</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="pages">
+        <button id="prev">Anterior</button>
+        <span id="page">1</span>
+        <button id="next">Próxima</button>
+      </div>
+    </section>
+  </main>
+  <script src="js/admin.js"></script>
+</body>
+</html>

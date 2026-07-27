@@ -1,0 +1,1 @@
+const r=require('express').Router(); const c=require('../controllers/leadController'); const {leadLimiter}=require('../middlewares/rateLimitMiddleware'); r.post('/leads',leadLimiter,c.createLead); module.exports=r;
